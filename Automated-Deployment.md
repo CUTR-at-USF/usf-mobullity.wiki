@@ -50,3 +50,8 @@ XXX
 knife spork plugin
 windows
 
+# Chef Environment #
+
+# Chef Attributes #
+
+# Chef Cookbooks #
