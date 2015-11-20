@@ -6,6 +6,8 @@ usf-mobullity/mobullityrebase, usf-mobullity/usf-gui (geocoder), and bullrunner-
 
 After the build finishes, there are build hooks defined to run the following batch files (on the development machine) depending on the repository built:
 
+NOTE: The last line is "cmd1 && cmd2" because on separate lines cmd2 was not executed - aka, the file was updated in the local c:/chef-repo but NOT uploaded to the server for use by chef.
+
 ```
 c:/OTPFILES/chef-geocoder.bat:
 REM Copy geocoder WAR from jenkins
