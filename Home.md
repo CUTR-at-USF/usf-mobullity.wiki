@@ -91,3 +91,43 @@
 ## Added Files into usf-GTFSrt branch: 
 1) AlternatingGeocoderModified.java<br>
 	->otp-geocoder/src/main/java/org/opentripplanner/geocoder
+
+
+# Steps to Install/Provision Servers w/ Chef:
+
+Install the following software manually:
+1) Java 1.8 64bit
+2) Tomcat 64bit service installer
+3) http://nssm.cc (the non-sucking service manager) (OTP, GTFS)
+4) Chef-client 
+
+Install NSSM for OTP,GTFS:
+* Download package from website, extract win64\nssm.exe to desktop and in command prompt run:
+
+```
+nssm install mobullityotp java -jar c:\otpfiles\otp.jar -g c:\otpfiles -s --port 80
+nssm set mobullityotp AppDirectory c:\otpfiles # for startup dir
+
+nssm install mobullitygtfs java -jar c:\bullrunner-gtfs-realtime-generator\target\cutr-gtfs-realtime-generator-0.9.0-SNAPSHOT.jar --tripUpdatesUrl=http://localhost:8088/trip-updates --vehiclePositionsUrl=http://localhost:8088/vehicle-positions
+```
+"Service "mobullitygtfs" installed successfully!"
+
+Individual settings can be set via commandline:
+```
+nssm set mobullitygtfs AppDirectory c:\bullrunner-gtfs-realtime-generator
+```
+"Set parameter "AppDirectory" for service "mobullitygtfs"."
+                     
+
+Setup Chef client and node:
+1) knife client create
+2) knife node create
+
+Add chef permission for client:
+(on manage.chef.io or knife download/upload /acls/nodes)
+
+* chef-client -c c:\chef-repo\.chef\knife.rb -N mobullity2
+* copy new .rb config to c:\chef\client.rb for chef-windows-service to find
+
+NOTE: Chef stores cookbook files @ Amazon S3 (knife cookbook show otp 1.0.4)
+Also, you may need to install the knife 'spork' plugin (used by development build hooks)
