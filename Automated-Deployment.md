@@ -370,6 +370,9 @@ We use Opscode Chef (Hosted) on the free tier which allows monitoring of 5 nodes
 * chef-client -c c:\chef-repo\.chef\knife.rb -N mobullity2
 * copy new .rb config to c:\chef\client.rb for chef-windows-service to find
 
+Install knife-spork plugin using embedded ruby:
+c:\opscode\chef\embedded\bin\gem install knife-spork
+
 NOTE: Chef stores cookbook files @ Amazon S3 (knife cookbook show otp 1.0.4)
 Also, you may need to install the knife 'spork' plugin (used by development build hooks)
 
