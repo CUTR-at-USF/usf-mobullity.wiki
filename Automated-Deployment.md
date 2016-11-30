@@ -332,3 +332,47 @@ files/:
 cutr-gtfs-realtime-bullrunner-0.9.0-SNAPSHOT.jar
 
 
+# Steps to Install/Provision Servers w/ Chef:
+
+Install the following software manually:
+
+1. Oracle Java 1.8 64bit
+1. Tomcat 64bit service installer
+1. http://nssm.cc (the non-sucking service manager) (OTP, GTFS)
+1. Chef-client https://downloads.chef.io/chef-client/windows/
+
+## Install NSSM for OTP,GTFS:
+
+* Download package from website, extract win64\nssm.exe to desktop and in command prompt run:
+
+```
+nssm install mobullityotp java -jar c:\otpfiles\otp.jar -g c:\otpfiles -s --port 80
+nssm set mobullityotp AppDirectory c:\otpfiles # for startup dir
+
+nssm install mobullitygtfs java -jar c:\bullrunner-gtfs-realtime-generator\target\cutr-gtfs-realtime-generator-0.9.0-SNAPSHOT.jar --tripUpdatesUrl=http://localhost:8088/trip-updates --vehiclePositionsUrl=http://localhost:8088/vehicle-positions
+```
+"Service "mobullitygtfs" installed successfully!"
+
+Individual settings can be set via commandline:
+```
+nssm set mobullitygtfs AppDirectory c:\bullrunner-gtfs-realtime-generator
+```
+"Set parameter "AppDirectory" for service "mobullitygtfs"."
+                     
+## Chef
+
+We use Opscode Chef (Hosted) on the free tier which allows monitoring of 5 nodes.
+
+1. Install the client (instructions @ https://docs.chef.io/release/12-5/install_dk.html)
+2. Setup the client and node information and keys: knife client create, knife node create
+3. Add chef permission for client:
+(on manage.chef.io or knife download/upload /acls/nodes)
+* chef-client -c c:\chef-repo\.chef\knife.rb -N mobullity2
+* copy new .rb config to c:\chef\client.rb for chef-windows-service to find
+
+NOTE: Chef stores cookbook files @ Amazon S3 (knife cookbook show otp 1.0.4)
+Also, you may need to install the knife 'spork' plugin (used by development build hooks)
+
+After this, you just have to specify which environment this node is in (production, development), and make sure the chef-client service is running.
+
+Every 30 minutes (the default), chef-client will run and process the cookbook recipes specified in the environment. Upgrading or downgrading versions and files as necessary.
